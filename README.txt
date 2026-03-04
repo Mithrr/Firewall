@@ -164,3 +164,83 @@ POST /predict
 {
     "input": "SELECT * FROM users WHERE id=1 OR 1=1"
 }
+Response:
+{
+    "action": "BLOCK",
+    "stage1_label": "Malicious",
+    "attack_type": "SQLi",
+    "confidence": 0.99
+}
+
+______________________________________________________________________
+📂 Repository Structure
+
+Firewall/
+├── app/
+│   └── main.py
+├── data/
+│   ├── raw/
+│   └── processed/
+├── models/
+├── src/
+│   ├── stage1_model.py
+│   ├── stage1_inference.py
+│   ├── stage2_train.py
+│   ├── stage2_inference.py
+│   ├── cascade.py
+│   ├── build_binary_datasets.py
+│   ├── load_and_prepare.py
+│   ├── build_stage2_dataset.py
+│   ├── build_clean_dataset.py
+│   └── augument_sqli_simple.py
+├── tests/
+|   ├── test_stage1.py
+|   ├── test_stage2.py
+|   ├── test_firewall.py
+├──requirements.txt
+└── README.md
+
+______________________________________________________________________
+🧪 Performance Summary
+Component|Accuracy
+Stage-1  |~99% binary
+Stage-2  |~99.8% SQLi/XSS
+Cascade  |Correct routing
+
+______________________________________________________________________
+📐 Software Development Lifecycle — V Model
+
+This project followed the V-Model:
+Requirements          →   Acceptance Testing
+System Design         →   System Testing
+Architecture Design   →   Integration Testing
+Module Design         →   Unit Testing
+Implementation
+
+Mapping to Our Project
+## Software Development Lifecycle — V-Model Mapping
+
+| V-Model Phase          | Project Implementation              |
+|------------------------|-------------------------------------|
+| Requirement Analysis   | Detect malicious web input          |
+| System Design          | Multi-stage AI firewall             |
+| Architecture Design    | Cascade ML + DL                     |
+| Module Design          | Stage-1, Stage-2 modules            |
+| Implementation         | Model training & API development    |
+| Unit Testing           | test_stage1.py                      |
+| Integration Testing    | test_firewall.py                    |
+| System Testing         | API validation                      |
+| Acceptance Testing     | Real attack samples validation      |
+
+The V-Model ensured:
+	•	Early validation
+	•	Clear separation of modules
+	•	Structured testing strategy
+______________________________________________________________________
+🎯 Final Outcome
+
+	•	Multi-stage AI firewall
+	•	GPU-accelerated deep classifier
+	•	Robust integration logic
+	•	Deployment-ready API
+	•	Verified via structured V-model validation
