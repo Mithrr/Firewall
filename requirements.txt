@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn
+lightgbm
+torch
+transformers
+tensorflow  # optional if using Keras models
+matplotlib
+seaborn
+nltk
+spacy
+pytest
